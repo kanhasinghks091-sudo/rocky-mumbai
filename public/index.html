@@ -1,22 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>VIP Telegram Access</title>
-
-  <!-- Optional: Meta Pixel (replace YOUR_PIXEL_ID when ready) -->
-  <!--
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'YOUR_PIXEL_ID');
-    fbq('track', 'PageView');
-  </script>
-  -->
 
   <style>
     :root {
@@ -161,10 +149,10 @@
     }
   </style>
 </head>
+
 <body>
   <main class="card">
     <div class="avatar-wrap">
-      <!-- Replace with a direct image URL if you want a photo DP -->
       <div class="avatar">MS</div>
     </div>
 
@@ -188,16 +176,12 @@
 
   <script>
     const TELEGRAM_URL = "https://t.me/+Xmh1rsdZqyRmZTM1";
-    let seconds = 3;
+    let seconds = 13;
+
     const el = document.getElementById("countdown");
     const btn = document.getElementById("joinBtn");
 
     function trackAndGo() {
-      try {
-        if (typeof fbq === "function") {
-          fbq("trackCustom", "TelegramRedirect");
-        }
-      } catch (e) {}
       window.location.href = TELEGRAM_URL;
     }
 
@@ -208,7 +192,9 @@
 
     const interval = setInterval(() => {
       seconds -= 1;
+
       if (el) el.textContent = Math.max(seconds, 0);
+
       if (seconds <= 0) {
         clearInterval(interval);
         trackAndGo();
@@ -217,3 +203,4 @@
   </script>
 </body>
 </html>
+```
